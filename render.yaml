@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: promptshield
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn promptshield.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PROMPTSHIELD_HOST
+        value: 0.0.0.0
+      - key: PROMPTSHIELD_PROVIDER
+        value: auto
+      - key: PROMPTSHIELD_RATE_LIMIT_RPM
+        value: "120"
+      - key: PROMPTSHIELD_API_KEY
+        generateValue: true
+      - key: PROMPTSHIELD_ADMIN_API_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
